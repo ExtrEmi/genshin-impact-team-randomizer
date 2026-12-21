@@ -15,6 +15,10 @@ concurrency:
   group: "pages"
   cancel-in-progress: false
 
+env:
+  REPO_NAME: ${{ github.event.repository.name }}
+  VITE_BASE_PATH: /${{ github.event.repository.name }}/
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -31,10 +35,12 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Fix image paths for GitHub Pages
+        run: |
+          find src public -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.css" -o -name "*.html" \) -exec sed -i -E "s|([\"'(])/img/|\1/${REPO_NAME}/img/|g" {} +
+
       - name: Build
         run: npm run build
-        env:
-          VITE_BASE_PATH: /${{ github.event.repository.name }}/
 
       - name: Setup Pages
         uses: actions/configure-pages@v6

@@ -37,7 +37,7 @@ jobs:
 
       - name: Fix image paths for GitHub Pages
         run: |
-          find src public -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.css" -o -name "*.html" \) -exec sed -i -E "s|([\"'(])/img/|\1/${REPO_NAME}/img/|g" {} +
+          find src public -type f \( -name "*.ts" -o -name "*.tsx" -o -name "*.css" -o -name "*.html" \) -exec sed -i -E "s|([\"'(\`])/img/|\1/${REPO_NAME}/img/|g" {} +
 
       - name: Build
         run: npm run build

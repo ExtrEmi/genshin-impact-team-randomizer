@@ -25,7 +25,7 @@ jobs:
       
       - name: Sync with Upstream
         id: sync
-        uses: aormsby/Fork-Sync-With-Upstream-action@v3.4.1
+        uses: aormsby/Fork-Sync-With-Upstream-action@v3.4.3
         with:
           upstream_sync_repo: Pustur/genshin-impact-team-randomizer
           upstream_sync_branch: master
